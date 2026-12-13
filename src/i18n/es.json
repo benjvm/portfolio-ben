@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "Benjamín Sánchez · Full-stack Developer",
+    "description": "Desarrollador full-stack en Valencia. Mis proyectos web y móviles y lo que estoy aprendiendo sobre Cloud Computing.",
+    "ogTitle": "Benjamín Sánchez · Full-stack Developer",
+    "ogDescription": "Desarrollador full-stack en Valencia. Mis proyectos web y móviles y lo que estoy aprendiendo sobre Cloud Computing."
+  },
+  "nav": {
+    "ariaLabel": "Navegación principal",
+    "languageAriaLabel": "Selector de idioma",
+    "cvShort": "CV",
+    "downloadCv": "Descargar mi CV",
+    "top": "Volver arriba"
+  },
+  "theme": {
+    "dark": "Oscuro",
+    "light": "Claro",
+    "toLight": "Cambiar a modo claro",
+    "toDark": "Cambiar a modo oscuro"
+  },
+  "about": {
+    "name": "Benjamín Sánchez",
+    "role": "Full-stack Developer",
+    "label": "Sobre mí",
+    "intro": "<hello>¡Hola! Soy Benja.</hello> Entre DAW y DAM le cogí el gusto a crear aplicaciones web y móviles, desde la interfaz hasta el backend.",
+    "cloud": "Ahora estudio <ink>Cloud Computing</ink> porque quiero ser Cloud Engineer.",
+    "location": "Valencia, España",
+    "contact": "Escríbeme",
+    "projects": "Proyectos"
+  },
+  "skills": {
+    "label": "Mi stack",
+    "views": {
+      "view": "Vista de tecnologías",
+      "animated": "Animada",
+      "grouped": "Por categorías",
+      "row": "Tecnologías, fila {{number}}",
+      "pause": "Pausar animación",
+      "resume": "Reanudar animación"
+    },
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "databases": "Bases de datos",
+      "tools": "Herramientas",
+      "mobile": "Móvil"
+    }
+  },
+  "experience": {
+    "heading": "Experiencia",
+    "hyliacom": {
+      "dates": "Mar 2026 – Presente",
+      "role": "Desarrollador web y móvil",
+      "detail": "Trabajé con el equipo de diseño y desarrollo en webs y apps para clientes. Usé PHP, Flutter, Dart, Python y SQL."
+    },
+    "mcb": {
+      "dates": "Mar 2025 – May 2025",
+      "role": "Desarrollo web · Prácticas",
+      "detail": "Personalicé temas de WordPress, desarrollé nuevas funciones con PHP y JavaScript y optimicé consultas SQL."
+    }
+  },
+  "projects": {
+    "label": "Algunos de mis proyectos",
+    "viewOnGithub": "Ver en GitHub",
+    "moreComingSoon": "Más proyectos próximamente...",
+    "carouselAria": "Galería multimedia de {{name}}",
+    "videoUnsupported": "Tu navegador no admite la reproducción de vídeo.",
+    "items": {
+      "internhub": {
+        "name": "InternHub",
+        "type": "Plataforma web",
+        "description": "Una plataforma que conecta a estudiantes, empresas y profesores durante todo el proceso de prácticas — desde ofertas y solicitudes hasta perfiles y gestión de empresas. \nGanador del Premio a la Excelencia en 2025 al mejor proyecto del curso.",
+        "certificateAlt": "Certificado de excelencia de InternHub",
+        "media": {
+          "image1": "Vista de la plataforma de gestión de prácticas InternHub",
+          "video1": "Demostración de la plataforma de gestión de prácticas InternHub",
+          "image2": "Funcionalidades de la plataforma de gestión de prácticas InternHub"
+        }
+      },
+      "wtfood": {
+        "name": "WTFood",
+        "type": "Aplicación móvil",
+        "description": "Una aplicación de comida y recetas para descubrir qué cocinar con los ingredientes que ya tienes, explorando el reconocimiento asistido por IA y recomendaciones personalizadas.",
+        "media": {
+          "image1": "Pantalla de la aplicación de recetas WTFood",
+          "video1": "Demostración de búsqueda de recetas en WTFood",
+          "video2": "Demostración de recomendaciones de recetas en WTFood",
+          "image2": "Funciones de la aplicación de recetas WTFood"
+        }
+      }
+    },
+    "previous": "Anterior",
+    "next": "Siguiente"
+  },
+  "scrapbook": {
+    "title": "Scrapbook",
+    "empty": "Espacio para la foto {{number}}"
+  },
+  "contact": {
+    "heading": "¿Hablamos?",
+    "intro": "Si tienes un proyecto en mente o te apetece saludar, te leo.",
+    "formAria": "Formulario de contacto",
+    "fields": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "message": "Mensaje",
+      "website": "Sitio web"
+    },
+    "placeholders": {
+      "name": "Tu nombre",
+      "email": "tu@correo.com",
+      "message": "Cuéntame un poco…"
+    },
+    "submit": "Enviar mensaje",
+    "submitting": "Enviando...",
+    "success": "¡Gracias! Tu mensaje ha llegado.",
+    "errors": {
+      "checkForm": "Revisa el formulario e inténtalo de nuevo.",
+      "sendFailed": "No pudimos enviar tu mensaje. Inténtalo de nuevo en un momento.",
+      "nameRequired": "Introduce tu nombre.",
+      "nameTooLong": "Tu nombre es demasiado largo.",
+      "emailInvalid": "Introduce una dirección de correo válida.",
+      "emailTooLong": "Tu dirección de correo es demasiado larga.",
+      "messageTooShort": "Tu mensaje es demasiado corto.",
+      "messageTooLong": "Tu mensaje es demasiado largo.",
+      "invalidSubmission": "Envío no válido."
+    },
+    "draft": "Tu mensaje está listo para enviar desde tu correo.",
+    "openMail": "Abrir correo"
+  },
+  "buddy": {
+    "label": "Hablar con el personaje",
+    "replies": [
+      "Hola!",
+      "Ve a ver mis proyectos!",
+      "Deja de clickearme…",
+      "Bro…",
+      "Vale, hacemos las paces."
+    ],
+    "light": "¡MIS OJOS!",
+    "dark": "Mucho mejor.",
+    "point": "Escribeme!"
+  },
+  "socials": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "copyright": "© 2026 Benjamín Sánchez"
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o ha sido movida.",
+    "goHome": "Volver al inicio"
+  },
+  "error": {
+    "title": "Esta página no se cargó",
+    "description": "Algo salió mal por nuestra parte. Puedes intentar recargar o volver al inicio.",
+    "retry": "Intentar de nuevo",
+    "goHome": "Volver al inicio"
+  }
+}

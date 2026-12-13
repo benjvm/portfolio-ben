@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "title": "Benjamín Sánchez · Full-stack Developer",
+    "description": "Full-stack developer in Valencia. My web and mobile projects and what I’m learning about cloud computing.",
+    "ogTitle": "Benjamín Sánchez · Full-stack Developer",
+    "ogDescription": "Full-stack developer in Valencia. My web and mobile projects and what I’m learning about cloud computing."
+  },
+  "nav": {
+    "ariaLabel": "Main navigation",
+    "languageAriaLabel": "Language selector",
+    "cvShort": "CV",
+    "downloadCv": "Download my CV",
+    "top": "Back to top"
+  },
+  "theme": {
+    "dark": "Dark",
+    "light": "Light",
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
+  },
+  "about": {
+    "name": "Benjamín Sánchez",
+    "role": "Full-stack Developer",
+    "label": "About me",
+    "intro": "<hello>Hey, I’m Benja!</hello> I studied web and multiplatform development in Spain. I build web and mobile apps, from the interface to the backend.",
+    "cloud": "I’m studying <ink>Cloud Computing</ink> to become a Cloud Engineer.",
+    "location": "Valencia, Spain",
+    "contact": "Say hi",
+    "projects": "Projects"
+  },
+  "skills": {
+    "label": "My stack",
+    "views": {
+      "view": "Technology view",
+      "animated": "Animated",
+      "grouped": "By category",
+      "row": "Technologies, row {{number}}",
+      "pause": "Pause animation",
+      "resume": "Resume animation"
+    },
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "databases": "Databases",
+      "tools": "Tools",
+      "mobile": "Mobile"
+    }
+  },
+  "experience": {
+    "heading": "Experience",
+    "hyliacom": {
+      "dates": "Mar 2026 – Present",
+      "role": "Web & mobile development",
+      "detail": "I worked with designers and developers on client websites and mobile apps using PHP, Flutter, Dart, Python and SQL."
+    },
+    "mcb": {
+      "dates": "Mar 2025 – May 2025",
+      "role": "Web development intern",
+      "detail": "I customized WordPress themes, built new features with PHP and JavaScript and optimized SQL queries."
+    }
+  },
+  "projects": {
+    "label": "Some of my work",
+    "viewOnGithub": "View on GitHub",
+    "moreComingSoon": "More projects coming soon...",
+    "carouselAria": "Media gallery for {{name}}",
+    "videoUnsupported": "Your browser does not support video playback.",
+    "items": {
+      "internhub": {
+        "name": "InternHub",
+        "type": "Web platform",
+        "description": "A platform connecting students, companies and professors throughout the internship process — from offers and applications to profiles and company management. \nWinner of the Excellence Award in 2025 for best project of the course.",
+        "certificateAlt": "InternHub excellence certificate",
+        "media": {
+          "image1": "InternHub internship management platform overview",
+          "video1": "InternHub internship management platform demo",
+          "image2": "InternHub internship management platform features"
+        }
+      },
+      "wtfood": {
+        "name": "WTFood",
+        "type": "Mobile app",
+        "description": "A food and recipe app for discovering what to cook with the ingredients you already have, exploring AI-assisted recognition and personalized recommendations.",
+        "media": {
+          "image1": "WTFood recipe app screen",
+          "video1": "WTFood recipe search demo",
+          "video2": "WTFood recipe recommendations demo",
+          "image2": "WTFood recipe app features"
+        }
+      }
+    },
+    "previous": "Previous slide",
+    "next": "Next slide"
+  },
+  "scrapbook": {
+    "title": "Scrapbook",
+    "empty": "Empty photo slot {{number}}"
+  },
+  "contact": {
+    "heading": "Let’s talk",
+    "intro": "Have a project in mind or just want to say hi? Drop me a line.",
+    "formAria": "Contact form",
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "website": "Website"
+    },
+    "placeholders": {
+      "name": "Your name",
+      "email": "you@example.com",
+      "message": "Tell me a little about it…"
+    },
+    "submit": "Send message",
+    "submitting": "Sending...",
+    "success": "Thanks! I’ve got your message.",
+    "errors": {
+      "checkForm": "Please check the form and try again.",
+      "sendFailed": "We couldn't send your message. Please try again in a moment.",
+      "nameRequired": "Please enter your name.",
+      "nameTooLong": "Your name is too long.",
+      "emailInvalid": "Please enter a valid email address.",
+      "emailTooLong": "Your email address is too long.",
+      "messageTooShort": "Your message is too short.",
+      "messageTooLong": "Your message is too long.",
+      "invalidSubmission": "Invalid submission."
+    },
+    "draft": "Your message is ready to send from your email app.",
+    "openMail": "Open email app"
+  },
+  "buddy": {
+    "label": "Talk to the stick figure",
+    "replies": [
+      "Hi!",
+      "Go see my projects!",
+      "Stop clicking me…",
+      "Bro…",
+      "Okay, we’re good."
+    ],
+    "light": "MY EYES!",
+    "dark": "Much better.",
+    "point": "Write to me!"
+  },
+  "socials": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram"
+  },
+  "footer": {
+    "copyright": "© 2026 Benjamín Sánchez"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "The page you're looking for doesn't exist or has been moved.",
+    "goHome": "Go home"
+  },
+  "error": {
+    "title": "This page didn't load",
+    "description": "Something went wrong on our end. You can try refreshing or head back home.",
+    "retry": "Try again",
+    "goHome": "Go home"
+  }
+}
