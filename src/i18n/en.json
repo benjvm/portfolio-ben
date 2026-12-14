@@ -65,7 +65,7 @@
       "location": "Valencia"
     },
     "sgic": {
-      "course": "English as a Second Language (Level 6)",
+      "course": "English as a Second Language (ESL)",
       "dates": "2023",
       "location": "Toronto"
     },
@@ -110,7 +110,15 @@
   },
   "scrapbook": {
     "title": "Behind the scenes",
-    "empty": "Empty photo slot {{number}}"
+    "photos": {
+      "setup": "My setup",
+      "toronto": "ESL in Toronto",
+      "volunteer": "Volunteering in Latvia",
+      "camping": "Camping with friends",
+      "carino": "Cariño 🐶"
+    },
+    "open": "Enlarge photo: {{photo}}",
+    "close": "Close photo"
   },
   "contact": {
     "heading": "Let’s talk",
@@ -146,13 +154,7 @@
   },
   "buddy": {
     "label": "Talk to the stick figure",
-    "replies": [
-      "Hi!",
-      "Go see my projects!",
-      "Stop clicking me…",
-      "Bro…",
-      "Okay, we’re good."
-    ],
+    "replies": ["Hi!", "Go see my projects!", "Stop clicking me…", "Bro…", "Okay, we’re good."],
     "light": "MY EYES!",
     "dark": "Much better.",
     "point": "Write to me!"

@@ -6,7 +6,6 @@ import { Send } from "lucide-react";
 import { contactMessageLimit, contactSchema } from "@/lib/contact-schema";
 import { sendContactMessage } from "@/lib/contact.functions";
 import { ContactBuddy } from "./ContactBuddy";
-import { Sketch } from "./Sketch";
 
 const emailAddress = "benjasanchez730@gmail.com";
 
@@ -58,7 +57,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title">
       <h2 className="section-title" id="contact-title">
-        {t("contact.heading")} <Sketch kind="heart" />
+        {t("contact.heading")}
       </h2>
       <p>{t("contact.intro")}</p>
       <form

@@ -22,7 +22,7 @@
     "name": "Benjamín Sánchez",
     "role": "Full-stack Developer",
     "label": "Sobre mí",
-    "intro": "<hello>Hola! Soy Benja.</hello> Entre DAW y DAM le cogí el gusto a crear aplicaciones web y móviles, desde la interfaz hasta el backend.",
+    "intro": "<hello>Hola! Soy Benja.</hello> Entre DAW y DAM le tomé el gusto a crear aplicaciones web y móviles, desde la interfaz hasta el backend.",
     "cloud": "Actualmente estoy enfocando mis estudios en <ink>Cloud Computing</ink>, explorando el mundo de la infraestructura en la nube, la automatización y el despliegue de aplicaciones.",
     "location": "Valencia, España",
     "contact": "Escríbeme",
@@ -65,7 +65,7 @@
       "location": "Valencia"
     },
     "sgic": {
-      "course": "Inglés como segunda lengua (nivel 6)",
+      "course": "Inglés como segunda lengua (ESL)",
       "dates": "2023",
       "location": "Toronto"
     },
@@ -110,7 +110,15 @@
   },
   "scrapbook": {
     "title": "Detrás de cámaras",
-    "empty": "Espacio para la foto {{number}}"
+    "photos": {
+      "setup": "Mi setup",
+      "toronto": "ESL en Toronto",
+      "volunteer": "Voluntariado en Letonia",
+      "camping": "Camping con amigos",
+      "carino": "Cariño 🐶"
+    },
+    "open": "Ampliar foto: {{photo}}",
+    "close": "Cerrar foto"
   },
   "contact": {
     "heading": "¿Hablamos?",

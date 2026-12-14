@@ -1,3 +1,5 @@
+import * as PhotoDialog from "@radix-ui/react-dialog";
+import { X } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Trans, useTranslation } from "react-i18next";
@@ -15,6 +17,12 @@ import cvPdf from "@/assets/Benjamin_Sanchez.pdf";
 import portrait from "@/assets/benjamin.jpg";
 import sgicLogo from "@/assets/sgic.jpg";
 import ucChileLogo from "@/assets/uc-chile.png";
+
+import setupPhoto from "@/assets/behind-the-scenes/setup.jpeg";
+import torontoPhoto from "@/assets/behind-the-scenes/esl-toronto.jpeg";
+import volunteerPhoto from "@/assets/behind-the-scenes/volunteer.jpeg";
+import campingPhoto from "@/assets/behind-the-scenes/camping.jpeg";
+import carinoPhoto from "@/assets/behind-the-scenes/cariño.jpeg";
 
 export const Route = createFileRoute("/")({ component: Portfolio });
 
@@ -233,12 +241,49 @@ function Scrapbook() {
         {t("scrapbook.title")} <Sketch kind="camera" />
       </h2>
       <ol className="photos">
-        {[1, 2, 3, 4, 5].map((number) => (
-          <li key={number} aria-label={t("scrapbook.empty", { number })}>
-            <div aria-hidden="true">
-              <Sketch kind="picture" />
-            </div>
-            <span aria-hidden="true">0{number}</span>
+        {[
+          { key: "setup", src: setupPhoto, position: "50% 67%" },
+          { key: "toronto", src: torontoPhoto, position: "50% 45%" },
+          { key: "volunteer", src: volunteerPhoto, position: "50% 66%" },
+          { key: "camping", src: campingPhoto, position: "50% 65%" },
+          { key: "carino", src: carinoPhoto, position: "50% 63%" },
+        ].map(({ key, src, position }) => (
+          <li key={key}>
+            <PhotoDialog.Root>
+              <figure>
+                <PhotoDialog.Trigger asChild>
+                  <button
+                    type="button"
+                    className="photo-trigger"
+                    aria-label={t("scrapbook.open", { photo: t("scrapbook.photos." + key) })}
+                  >
+                    <img
+                      src={src}
+                      alt={t("scrapbook.photos." + key)}
+                      width={132}
+                      height={131}
+                      loading="lazy"
+                      style={{ objectPosition: position }}
+                    />
+                  </button>
+                </PhotoDialog.Trigger>
+                <figcaption>{t("scrapbook.photos." + key)}</figcaption>
+              </figure>
+              <PhotoDialog.Portal>
+                <PhotoDialog.Overlay className="scrapbook-overlay" />
+                <PhotoDialog.Content className="scrapbook-popup" aria-describedby={undefined}>
+                  <figure>
+                    <img src={src} alt={t("scrapbook.photos." + key)} />
+                    <PhotoDialog.Title asChild>
+                      <figcaption>{t("scrapbook.photos." + key)}</figcaption>
+                    </PhotoDialog.Title>
+                  </figure>
+                  <PhotoDialog.Close className="photo-close" aria-label={t("scrapbook.close")}>
+                    <X size={21} aria-hidden="true" />
+                  </PhotoDialog.Close>
+                </PhotoDialog.Content>
+              </PhotoDialog.Portal>
+            </PhotoDialog.Root>
           </li>
         ))}
       </ol>

@@ -785,7 +785,8 @@ footer a {
 .photos li + li {
   margin-left: -11px;
 }
-.photos li:before {
+.photos li:before,
+.scrapbook-popup::before {
   content: "";
   position: absolute;
   width: 66px;
@@ -828,25 +829,29 @@ footer a {
 .photos li:nth-child(5) {
   --turn: -4deg;
 }
-.photos li:hover {
+.photos li:hover,
+.photos li:has(:focus-visible) {
   transform: translateY(-8px) rotate(0deg) scale(1.07);
   z-index: 1;
 }
-.photos li div {
-  background: #f1f0eb;
+
+.photos img {
+  display: block;
+  width: 100%;
   height: 131px;
-  display: grid;
-  place-items: center;
+  object-fit: cover;
+  background: #f1f0eb;
 }
-.photos .picture {
-  stroke: #b9b8b2;
-  stroke-width: 1.5;
-  transform: rotate(-6deg);
+.photos figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 53px;
+  padding: 4px 0 0;
+  font: 500 19px/1.15 var(--hand);
+  color: #55544f;
 }
-.photos span {
-  font: 500 21px/1.5 var(--hand);
-  color: #747378;
-}
+
 #contact {
   margin-top: 108px;
 }
@@ -960,4 +965,70 @@ footer a {
   height: 100px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+.photo-trigger {
+  display: block;
+  width: 100%;
+  cursor: zoom-in;
+}
+.photos li::before {
+  pointer-events: none;
+}
+.scrapbook-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgb(17 21 29 / 0.72);
+  backdrop-filter: blur(5px);
+}
+.scrapbook-popup {
+  position: fixed;
+  z-index: 61;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 84vw;
+  padding: 14px 14px 0;
+  background: #fff;
+  border: 1px solid #e8e7e5;
+  box-shadow: 0 12px 70px #0005;
+}
+.scrapbook-popup::before {
+  z-index: 1;
+  width: 90px;
+  left: calc(50% - 45px);
+  --turn: -4deg;
+}
+.scrapbook-popup img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: calc(84vw - 30px);
+  max-height: calc(88vh - 92px);
+  object-fit: contain;
+}
+.scrapbook-popup figcaption {
+  color: #55544f;
+  text-align: center;
+  padding: 14px 24px 18px;
+  font: 500 29px/1.2 var(--hand);
+}
+.photo-close {
+  position: absolute;
+  right: -18px;
+  top: -18px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  color: #25262b;
+  border: 1px solid #ddd;
+  box-shadow: 0 2px 6px #0002;
+}
+.photo-close:hover {
+  background: #eee;
 }
