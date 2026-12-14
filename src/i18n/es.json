@@ -22,8 +22,8 @@
     "name": "Benjamín Sánchez",
     "role": "Full-stack Developer",
     "label": "Sobre mí",
-    "intro": "<hello>¡Hola! Soy Benja.</hello> Entre DAW y DAM le cogí el gusto a crear aplicaciones web y móviles, desde la interfaz hasta el backend.",
-    "cloud": "Ahora estudio <ink>Cloud Computing</ink> porque quiero ser Cloud Engineer.",
+    "intro": "<hello>Hola! Soy Benja.</hello> Entre DAW y DAM le cogí el gusto a crear aplicaciones web y móviles, desde la interfaz hasta el backend.",
+    "cloud": "Actualmente estoy enfocando mis estudios en <ink>Cloud Computing</ink>, explorando el mundo de la infraestructura en la nube, la automatización y el despliegue de aplicaciones.",
     "location": "Valencia, España",
     "contact": "Escríbeme",
     "projects": "Proyectos"
@@ -34,9 +34,7 @@
       "view": "Vista de tecnologías",
       "animated": "Animada",
       "grouped": "Por categorías",
-      "row": "Tecnologías, fila {{number}}",
-      "pause": "Pausar animación",
-      "resume": "Reanudar animación"
+      "row": "Tecnologías, fila {{number}}"
     },
     "groups": {
       "frontend": "Frontend",
@@ -57,6 +55,24 @@
       "dates": "Mar 2025 – May 2025",
       "role": "Desarrollo web · Prácticas",
       "detail": "Personalicé temas de WordPress, desarrollé nuevas funciones con PHP y JavaScript y optimicé consultas SQL."
+    }
+  },
+  "education": {
+    "heading": "Educación",
+    "aulaCampus": {
+      "course": "Desarrollo de Aplicaciones Web y Multiplataforma (DAW y DAM)",
+      "dates": "2024 – 2027",
+      "location": "Valencia"
+    },
+    "sgic": {
+      "course": "Inglés como segunda lengua (nivel 6)",
+      "dates": "2023",
+      "location": "Toronto"
+    },
+    "ucChile": {
+      "course": "Programación avanzada en Python para el procesamiento de datos (SQL)",
+      "dates": "2022",
+      "location": "Santiago"
     }
   },
   "projects": {
@@ -93,7 +109,7 @@
     "next": "Siguiente"
   },
   "scrapbook": {
-    "title": "Scrapbook",
+    "title": "Detrás de cámaras",
     "empty": "Espacio para la foto {{number}}"
   },
   "contact": {

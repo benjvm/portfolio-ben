@@ -41,7 +41,7 @@ Aplicación móvil para descubrir recetas a partir de los ingredientes disponibl
 
 ## Qué puedes encontrar en la web
 
-- Perfil, experiencia y tres filas de tecnologías con pausa y vista por categorías.
+- Perfil, experiencia, educación y tres filas de tecnologías con vista animada y por categorías.
 - Un personaje basado en mis bocetos que se duerme tras 4,5 segundos de inactividad.
 - Un scrapbook con cinco marcos vacíos.
 - Proyectos con imágenes, vídeos de demostración y enlaces al código.
@@ -58,7 +58,7 @@ npm ci
 npm run dev
 ```
 
-En desarrollo, el formulario valida los campos y ofrece un enlace para abrir el borrador en la aplicación de correo. Para configurar el envío mediante Resend en una compilación de producción, copia `.env.example` a `.env.local` y completa las variables:
+Para enviar mensajes desde el formulario en local, copia `.env.example` a `.env` o `.env.local` y completa las variables. En producción, configúralas en el entorno del servidor.
 
 | Variable            | Uso                                                         |
 | ------------------- | ----------------------------------------------------------- |
@@ -66,7 +66,7 @@ En desarrollo, el formulario valida los campos y ofrece un enlace para abrir el 
 | `CONTACT_TO_EMAIL`  | Dirección que recibirá los mensajes                         |
 | `RESEND_FROM_EMAIL` | Remitente de un dominio verificado en Resend                |
 
-Si falta alguna variable en producción, también se ofrece el borrador de correo. `.env.local` está excluido de Git.
+El formulario usa la plantilla publicada `formulario-portfolio` de Resend. Si falta alguna variable, ofrece un borrador de correo. `.env` y `.env.local` están excluidos de Git.
 
 ```sh
 npm run build   # Genera la versión de producción

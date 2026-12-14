@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
-import { Layers, List, Code2, Pause, Play } from "lucide-react";
+import { Layers, List, Code2 } from "lucide-react";
 import { Sketch } from "./Sketch";
 import { skillGroups, skillIcons, skillColors, skillRows } from "./skills-data";
 import "./skills.css";
@@ -81,7 +81,6 @@ function MovingRow({
 export function SkillsViews() {
   const { t } = useTranslation();
   const [view, setView] = useState<"animated" | "grouped">("animated");
-  const [paused, setPaused] = useState(false);
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -104,28 +103,14 @@ export function SkillsViews() {
 
   const moving = view === "animated";
   const Toggle = moving ? List : Layers;
-  const Playback = paused ? Play : Pause;
   const modeLabel = t(moving ? "skills.views.grouped" : "skills.views.animated");
-  const playLabel = t(paused ? "skills.views.resume" : "skills.views.pause");
   return (
-    <section id="skills" aria-labelledby="skills-heading" ref={root} data-paused={paused}>
+    <section id="skills" aria-labelledby="skills-heading" ref={root}>
       <div className="skills-head">
         <h2 id="skills-heading">
           {t("skills.label")} <Sketch kind="code" />
         </h2>
         <div role="group" aria-label={t("skills.views.view")}>
-          {moving && (
-            <button
-              className="icon-btn playback"
-              type="button"
-              aria-controls="skills-content"
-              aria-label={playLabel}
-              title={playLabel}
-              onClick={() => setPaused(!paused)}
-            >
-              <Playback size={16} aria-hidden="true" />
-            </button>
-          )}
           <button
             type="button"
             className="icon-btn"

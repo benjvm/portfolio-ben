@@ -31,7 +31,6 @@
   transform: rotate(-8deg);
 }
 .skills-head [role="group"] {
-  gap: 3px;
   color: var(--muted-foreground);
 }
 #skills-content {
@@ -90,7 +89,6 @@
   animation-delay: -13s;
 }
 #skills:not([data-running="true"]) .skills-track,
-#skills[data-paused="true"] .skills-track,
 .skills-lane:hover .skills-track {
   animation-play-state: paused;
 }
@@ -117,7 +115,7 @@
 }
 .skill-row .tech-token {
   height: 34px;
-  padding: 0 10px;
+  padding: 0 9px;
   gap: 6px;
   font-size: 13px;
 }
@@ -138,8 +136,7 @@
     padding-right: 0;
   }
   .skills-sequence[aria-hidden="true"],
-  .skills-repeat[aria-hidden="true"],
-  .skills-head .playback {
+  .skills-repeat[aria-hidden="true"] {
     display: none;
   }
 }

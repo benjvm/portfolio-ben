@@ -1,6 +1,20 @@
 import { z } from "zod";
 
-export const contactSchema = z.object({
+export const contactMessageLimit = 2000;
+
+const htmlEntities: Record<string, string> = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;",
+};
+
+export function escapeTemplateText(value: string) {
+  return value.replace(/[&<>"']/g, (character) => htmlEntities[character] ?? character);
+}
+
+export const contactSchema = z.strictObject({
   name: z
     .string()
     .trim()
@@ -9,13 +23,20 @@ export const contactSchema = z.object({
   email: z
     .string()
     .trim()
-    .email("contact.errors.emailInvalid")
-    .max(254, "contact.errors.emailTooLong"),
+    .max(254, "contact.errors.emailTooLong")
+    .pipe(z.email("contact.errors.emailInvalid")),
   message: z
     .string()
     .trim()
     .min(10, "contact.errors.messageTooShort")
-    .max(5000, "contact.errors.messageTooLong"),
+    .refine(
+      (value) =>
+        value.length <= contactMessageLimit &&
+        escapeTemplateText(value).length <= contactMessageLimit,
+      {
+        message: "contact.errors.messageTooLong",
+      },
+    ),
   website: z.string().max(0, "contact.errors.invalidSubmission").optional().default(""),
 });
 

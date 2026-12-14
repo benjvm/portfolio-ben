@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
+import { useHydrated } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useTranslation } from "react-i18next";
 import { Send } from "lucide-react";
-import { contactSchema } from "@/lib/contact-schema";
+import { contactMessageLimit, contactSchema } from "@/lib/contact-schema";
 import { sendContactMessage } from "@/lib/contact.functions";
 import { ContactBuddy } from "./ContactBuddy";
 import { Sketch } from "./Sketch";
@@ -11,6 +12,7 @@ const emailAddress = "benjasanchez730@gmail.com";
 
 export function Contact() {
   const { t } = useTranslation();
+  const hydrated = useHydrated();
   const sendMessage = useServerFn(sendContactMessage);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error" | "draft">(
     "idle",
@@ -36,13 +38,15 @@ export function Contact() {
       setStatus("draft");
     };
 
-    // Local previews never send an email. Leave the final action to the visitor.
-    if (import.meta.env.DEV) return prepareDraft();
-
     setStatus("submitting");
     try {
       const result = await sendMessage({ data: parsed.data });
-      if (!result.success) return prepareDraft();
+      if (result === "draft") return prepareDraft();
+      if (result !== "sent") {
+        setStatus("error");
+        setError(result === "invalid" ? "contact.errors.checkForm" : "contact.errors.sendFailed");
+        return;
+      }
       setStatus("success");
       form.reset();
     } catch {
@@ -59,6 +63,7 @@ export function Contact() {
       <p>{t("contact.intro")}</p>
       <form
         aria-label={t("contact.formAria")}
+        method="post"
         onSubmit={submit}
         onChange={() => {
           if (status !== "submitting") setStatus("idle");
@@ -84,7 +89,7 @@ export function Contact() {
             rows={5}
             required
             minLength={10}
-            maxLength={5000}
+            maxLength={contactMessageLimit}
             placeholder={t("contact.placeholders.message")}
           />
         </label>
@@ -93,7 +98,11 @@ export function Contact() {
           <input name="website" tabIndex={-1} autoComplete="off" />
         </label>
         <div className="send">
-          <button type="submit" className="send-button" disabled={status === "submitting"}>
+          <button
+            type="submit"
+            className="send-button"
+            disabled={!hydrated || status === "submitting"}
+          >
             {status === "submitting" ? t("contact.submitting") : t("contact.submit")}{" "}
             <Send size={16} />
           </button>

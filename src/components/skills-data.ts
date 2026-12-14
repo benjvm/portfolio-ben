@@ -11,22 +11,22 @@ import {
   SiHtml5,
   SiJavascript,
   SiMysql,
+  SiN8N,
   SiNodedotjs,
   SiPhp,
   SiPython,
   SiReact,
   SiSupabase,
   SiPostgresql,
-  SiCloudinary,
   SiWordpress,
 } from "react-icons/si";
-import { FaJava } from "react-icons/fa";
+import { FaAws, FaJava } from "react-icons/fa";
 
 export const skillGroups = [
   { id: "frontend", icon: Code2, skills: ["HTML", "CSS", "JavaScript", "React", "WordPress"] },
   { id: "backend", icon: Terminal, skills: ["Java", "PHP", "Python", "Node.js"] },
   { id: "databases", icon: Database, skills: ["MySQL", "Firebase", "Supabase", "PostgreSQL"] },
-  { id: "tools", icon: Blocks, skills: ["Git", "GitHub", "REST APIs", "Docker", "Cloudinary"] },
+  { id: "tools", icon: Blocks, skills: ["Git", "GitHub", "REST APIs", "Docker", "AWS", "n8n"] },
   { id: "mobile", icon: Smartphone, skills: ["Flutter", "Dart"] },
 ];
 
@@ -49,7 +49,8 @@ export const skillIcons: Record<string, ComponentType<{ className?: string }>> =
   Docker: SiDocker,
   Flutter: SiFlutter,
   Dart: SiDart,
-  Cloudinary: SiCloudinary,
+  AWS: FaAws,
+  n8n: SiN8N,
   WordPress: SiWordpress,
 };
 
@@ -70,7 +71,8 @@ export const skillColors: Record<string, string> = {
   Docker: "#2496ed",
   Flutter: "#209ceb",
   Dart: "#00a0d4",
-  Cloudinary: "#3854d9",
+  AWS: "#e77d00",
+  n8n: "#ea4b71",
   WordPress: "#23749c",
   "REST APIs": "#7080bd",
 };

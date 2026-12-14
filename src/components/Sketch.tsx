@@ -4,6 +4,7 @@ const drawings = {
   cloud:
     "M9 24C1 25 0 14 7 14C6 8 10 5 15 7C19 1 28 6 26 14C34 15 31 25 25 24Q17 23 9 24ZM6 27l5 -1m1 1 6 -1",
   case: "M3 11 Q9 9 28 10 L29 26 Q21 27 4 26Z M10 9 C10 3 12 4 20 4 Q22 4 21 9 M4 15 Q15 19 28 15 M14 16L14 20L18 20L18 16 M7 23L7 21",
+  book: "M16 8Q10 4 3 6L4 24Q10 22 16 26Q22 22 28 24L29 6Q22 4 16 8ZM16 8V26 M7 11Q10 10 13 12 M20 12Q23 10 26 11 M8 16Q11 15 13 17 M20 17Q23 15 25 16",
   folder:
     "M3 10 L3 6 Q7 5 13 6 L16 10 L28 10 L29 25 Q18 27 3 26 Z M4 13 Q13 12 28 13 M12 18 L14 20 L12 22 M17 22 L21 22",
   camera:
@@ -18,35 +19,6 @@ export function Sketch({ kind }: { kind: keyof typeof drawings }) {
   return (
     <svg className={`sketch ${kind}`} aria-hidden="true" viewBox="0 0 32 32" width={32} height={32}>
       <path d={drawings[kind]} />
-    </svg>
-  );
-}
-
-export function Flight() {
-  return (
-    <svg
-      className="sketch flight"
-      aria-hidden="true"
-      width="207"
-      height="106"
-      viewBox="0 0 207 106"
-    >
-      <path
-        className="trail"
-        d="M5 76 C30 85 77 91 87 59 C95 32 54 38 66 64 C77 89 114 75 140 51"
-      />
-      <g className="plane">
-        <path d="M127 33 Q154 24 194 9 Q183 34 174 61 L152 45 L143 58 L144 40 Z" />
-        <path d="M144 40 Q162 28 191 11 L152 45 M143 57 L152 45 L155 47" />
-        <path
-          className="hatching"
-          d="M148 43L147 49L155 39L149 43L163 32L157 36L173 23 M170 52L175 46 M172 55L174 53"
-        />
-      </g>
-      <path
-        className="sparkle"
-        d="M105 16Q105 25 99 26Q105 26 106 34Q107 27 113 25Q106 24 105 16ZM186 73Q185 78 182 79Q186 79 187 84Q187 79 191 78Q187 78 186 73Z"
-      />
     </svg>
   );
 }

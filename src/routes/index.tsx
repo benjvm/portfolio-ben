@@ -9,11 +9,20 @@ import { SkillsViews } from "@/components/SkillsViews";
 import { Projects } from "@/components/Projects";
 import { Buddy } from "@/components/Buddy";
 import { Contact } from "@/components/Contact";
-import { Flight, Sketch } from "@/components/Sketch";
+import { Sketch } from "@/components/Sketch";
+import aulaCampusLogo from "@/assets/aula-campus.png";
 import cvPdf from "@/assets/Benjamin_Sanchez.pdf";
 import portrait from "@/assets/benjamin.jpg";
+import sgicLogo from "@/assets/sgic.jpg";
+import ucChileLogo from "@/assets/uc-chile.png";
 
 export const Route = createFileRoute("/")({ component: Portfolio });
+
+const schools = [
+  { key: "aulaCampus", name: "Aula Campus", logo: aulaCampusLogo },
+  { key: "sgic", name: "St. George International College", logo: sgicLogo },
+  { key: "ucChile", name: "Pontificia Universidad Católica de Chile", logo: ucChileLogo },
+] as const;
 
 function Portfolio() {
   const { t } = useTranslation();
@@ -44,6 +53,7 @@ function Portfolio() {
         <Profile />
         <SkillsViews />
         <Experience />
+        <Education />
         <Projects />
         <Scrapbook />
         <Contact />
@@ -120,7 +130,6 @@ function Profile() {
           </h1>
           <p>{t("about.role")}</p>
         </div>
-        <Flight />
       </div>
       <div className="bio">
         <p>
@@ -187,6 +196,31 @@ function Experience() {
           <p>{t(`experience.${key}.detail`)}</p>
         </details>
       ))}
+    </section>
+  );
+}
+
+function Education() {
+  const { t } = useTranslation();
+  return (
+    <section className="education" id="education" aria-labelledby="education-title">
+      <h2 className="section-title" id="education-title">
+        {t("education.heading")} <Sketch kind="book" />
+      </h2>
+      <ul className="education-list" role="list">
+        {schools.map(({ key, name, logo }) => (
+          <li key={key}>
+            <div className="education-logo" data-school={key}>
+              <img src={logo} width={42} height={42} alt="" loading="lazy" />
+            </div>
+            <h3>{name}</h3>
+            <p className="education-course">{t(`education.${key}.course`)}</p>
+            <p className="education-meta">
+              {t(`education.${key}.dates`)} · {t(`education.${key}.location`)}
+            </p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

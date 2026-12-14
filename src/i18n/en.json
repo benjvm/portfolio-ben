@@ -22,8 +22,8 @@
     "name": "Benjamín Sánchez",
     "role": "Full-stack Developer",
     "label": "About me",
-    "intro": "<hello>Hey, I’m Benja!</hello> I studied web and multiplatform development in Spain. I build web and mobile apps, from the interface to the backend.",
-    "cloud": "I’m studying <ink>Cloud Computing</ink> to become a Cloud Engineer.",
+    "intro": "<hello>Hey, I’m Benja!</hello> While studying Web and Multiplatform Application Development, I discovered my passion for building web and mobile applications, from frontend to backend.",
+    "cloud": "I'm currently focusing my studies on <ink>Cloud Computing</ink>, exploring the world of cloud infrastructure, automation, and application deployment.",
     "location": "Valencia, Spain",
     "contact": "Say hi",
     "projects": "Projects"
@@ -34,9 +34,7 @@
       "view": "Technology view",
       "animated": "Animated",
       "grouped": "By category",
-      "row": "Technologies, row {{number}}",
-      "pause": "Pause animation",
-      "resume": "Resume animation"
+      "row": "Technologies, row {{number}}"
     },
     "groups": {
       "frontend": "Frontend",
@@ -57,6 +55,24 @@
       "dates": "Mar 2025 – May 2025",
       "role": "Web development intern",
       "detail": "I customized WordPress themes, built new features with PHP and JavaScript and optimized SQL queries."
+    }
+  },
+  "education": {
+    "heading": "Education",
+    "aulaCampus": {
+      "course": "Web and Multiplatform Application Development (DAW and DAM)",
+      "dates": "2024 – 2027",
+      "location": "Valencia"
+    },
+    "sgic": {
+      "course": "English as a Second Language (Level 6)",
+      "dates": "2023",
+      "location": "Toronto"
+    },
+    "ucChile": {
+      "course": "Advanced Python programming tools for data processing (SQL)",
+      "dates": "2022",
+      "location": "Santiago"
     }
   },
   "projects": {
@@ -93,7 +109,7 @@
     "next": "Next slide"
   },
   "scrapbook": {
-    "title": "Scrapbook",
+    "title": "Behind the scenes",
     "empty": "Empty photo slot {{number}}"
   },
   "contact": {
