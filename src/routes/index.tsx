@@ -13,7 +13,8 @@ import { Buddy } from "@/components/Buddy";
 import { Contact } from "@/components/Contact";
 import { Sketch } from "@/components/Sketch";
 import aulaCampusLogo from "@/assets/aula-campus.png";
-import cvPdf from "@/assets/Benjamin_Sanchez.pdf";
+import cvPdfEn from "@/assets/Benjamin_Sanchez.pdf";
+import cvPdfEs from "@/assets/Benjamin_Sanchez_ES.pdf";
 import portrait from "@/assets/benjamin.jpg";
 import sgicLogo from "@/assets/sgic.jpg";
 import ucChileLogo from "@/assets/uc-chile.png";
@@ -33,7 +34,11 @@ const schools = [
 ] as const;
 
 function Portfolio() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const cvPdf = i18n.resolvedLanguage?.startsWith("es") ? cvPdfEs : cvPdfEn;
+  const cvFilename = i18n.resolvedLanguage?.startsWith("es")
+    ? "Benjamin_Sanchez_CV_ES.pdf"
+    : "Benjamin_Sanchez_CV.pdf";
   return (
     <div id="top">
       <header className="top-bar">
@@ -48,7 +53,7 @@ function Portfolio() {
           <a
             className="cv"
             href={cvPdf}
-            download="Benjamin_Sanchez_CV.pdf"
+            download={cvFilename}
             aria-label={t("nav.downloadCv")}
             title={t("nav.downloadCv")}
           >
