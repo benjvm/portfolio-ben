@@ -1,10 +1,10 @@
 import * as PhotoDialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Trans, useTranslation } from "react-i18next";
-import { ArrowDown, ArrowUp, Download, Mail, MapPin, Plus } from "lucide-react";
+import { ArrowDown, ArrowUp, Download, Mail, Plus, X } from "lucide-react";
 import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { getStoredLanguage } from "@/i18n";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { SkillsViews } from "@/components/SkillsViews";
@@ -35,19 +35,30 @@ const schools = [
 
 function Portfolio() {
   const { t, i18n } = useTranslation();
-  const cvPdf = i18n.resolvedLanguage?.startsWith("es") ? cvPdfEs : cvPdfEn;
-  const cvFilename = i18n.resolvedLanguage?.startsWith("es")
-    ? "Benjamin_Sanchez_CV_ES.pdf"
-    : "Benjamin_Sanchez_CV.pdf";
+  const language = i18n.resolvedLanguage ?? "es";
+  const isSpanish = language.startsWith("es");
+  const cvPdf = isSpanish ? cvPdfEs : cvPdfEn;
+  const cvFilename = isSpanish ? "Benjamin_Sanchez_CV_ES.pdf" : "Benjamin_Sanchez_CV.pdf";
+
+  // Apply the stored preference once, after hydration, for both layouts.
+  useEffect(() => {
+    void i18n.changeLanguage(getStoredLanguage());
+  }, [i18n]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    document.title = t("meta.title");
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", t("meta.description"));
+  }, [language, t]);
+
   return (
     <div id="top">
       <header className="top-bar">
         <nav aria-label={t("nav.ariaLabel")}>
-          <div className="preferences">
-            <ThemeToggle />
-            <LanguageSwitcher />
-          </div>
-          <a className="signature" href="#top">
+          <Preferences />
+          <a className="signature" href="#top" aria-label={t("nav.top")}>
             {t("about.name")}
           </a>
           <a
@@ -98,25 +109,17 @@ function Portfolio() {
           {t("nav.top")} <ArrowUp size={15} />
         </a>
       </footer>
-      <Buddy />
     </div>
   );
 }
 
-function ValenciaClock() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const clock = new Intl.DateTimeFormat("es-ES", {
-      timeZone: "Europe/Madrid",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-    const tick = () => setTime(clock.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 10000);
-    return () => window.clearInterval(id);
-  }, []);
-  return <time>{time}</time>;
+function Preferences() {
+  return (
+    <div className="preferences">
+      <ThemeToggle />
+      <LanguageSwitcher />
+    </div>
+  );
 }
 
 function Profile() {
@@ -154,11 +157,7 @@ function Profile() {
         </p>
       </div>
       <div className="profile-actions">
-        <div className="location">
-          <MapPin size={16} strokeWidth={1.9} aria-hidden="true" />
-          {t("about.location")}
-          <ValenciaClock />
-        </div>
+        <Preferences />
         <div className="socials">
           {links.map(({ key, icon: Icon, href }) => (
             <a
@@ -181,6 +180,7 @@ function Profile() {
             {t("about.contact")} <ArrowDown size={16} />
           </a>
         </div>
+        <Buddy />
       </div>
     </section>
   );

@@ -3,7 +3,7 @@
   z-index: 5;
   color: var(--ink);
   left: calc(50% + 460px);
-  top: 520px;
+  top: var(--buddy-top, 520px);
   transform: translate(-50%, -50%);
   font: 650 21px/1.1 var(--hand);
 }
@@ -152,6 +152,84 @@
   transform: translateY(-50%);
   pointer-events: none;
   user-select: none;
+}
+/* Keep the drawings in the page when there is no room in the side margin. */
+@media (width < 1100px) {
+  .buddy {
+    left: auto;
+    transform: none;
+    font-size: 18px;
+    letter-spacing: normal;
+  }
+  .buddy:not(.contact-buddy) {
+    position: relative;
+    top: auto;
+    margin-left: 18px;
+  }
+  .buddy-drawing {
+    width: 48px;
+    height: auto;
+  }
+  .speech {
+    left: auto;
+    right: 0;
+    transform: rotate(-4deg);
+  }
+  .speech::after {
+    left: auto;
+    right: 18px;
+  }
+  #contact {
+    position: relative;
+  }
+  #contact form {
+    position: static;
+  }
+  #contact > p {
+    padding-right: 88px;
+    min-height: 48px;
+  }
+  .contact-buddy {
+    right: 14px;
+    top: 0;
+  }
+  .buddy-note {
+    transform: translateX(-50%) rotate(-6deg);
+  }
+}
+@media (width < 768px) {
+  .buddy:not(.contact-buddy) {
+    grid-area: 2 / 2;
+    justify-self: end;
+    margin: 0 4px 0 0;
+  }
+}
+@media (width < 540px) {
+  .speech {
+    top: 100%;
+    bottom: auto;
+    max-width: none;
+    padding: 5px 14px;
+    font-size: 16px;
+    transform: rotate(-2deg);
+  }
+  .speech::after {
+    top: -6px;
+    bottom: auto;
+    transform: rotate(225deg);
+  }
+}
+@media (540px <= width < 768px) {
+  .speech {
+    right: calc(100% + 6px);
+    bottom: 50%;
+    transform: translateY(50%) rotate(-3deg);
+  }
+  .speech::after {
+    right: -6px;
+    bottom: 45%;
+    transform: rotate(-45deg);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .buddy:not(.contact-buddy) {

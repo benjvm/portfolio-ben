@@ -88,9 +88,13 @@
 .skills-lane:last-child .skills-track {
   animation-delay: -13s;
 }
-#skills:not([data-running="true"]) .skills-track,
-.skills-lane:hover .skills-track {
+#skills:not([data-running="true"]) .skills-track {
   animation-play-state: paused;
+}
+@media (hover: hover) {
+  .skills-lane:hover .skills-track {
+    animation-play-state: paused;
+  }
 }
 @keyframes skills-drift {
   to {
@@ -119,6 +123,38 @@
   gap: 6px;
   font-size: 13px;
 }
+@media (width < 768px) {
+  #skills {
+    margin-top: 24px;
+    padding: 10px 0 20px;
+  }
+  .skills-head {
+    padding: 0 8px 0 18px;
+    margin-bottom: 10px;
+  }
+  .skills-lane {
+    mask-image: linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+  }
+  .skills-repeat {
+    gap: 8px;
+    padding-right: 8px;
+  }
+  .tech-token {
+    padding: 0 11px;
+    gap: 7px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .skill-row {
+    flex-direction: column;
+    align-items: start;
+    padding: 0 16px;
+    gap: 7px;
+  }
+  .skill-row + .skill-row {
+    margin-top: 6px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .skills-lane {
     mask-image: none;
@@ -133,6 +169,7 @@
   }
   .skills-repeat {
     flex-wrap: wrap;
+    flex-shrink: 1;
     padding-right: 0;
   }
   .skills-sequence[aria-hidden="true"],

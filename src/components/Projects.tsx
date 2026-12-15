@@ -143,7 +143,9 @@ function ProjectCarousel({ project }: { project: (typeof projects)[number] }) {
       }
 
       if (visible && index === activeMediaIndex) {
-        void video.play().catch(() => undefined);
+        void video.play().catch((error) => {
+          if (error.name === "NotAllowedError") video.controls = true;
+        });
       } else {
         video.pause();
       }
@@ -180,8 +182,7 @@ function ProjectCarousel({ project }: { project: (typeof projects)[number] }) {
             <CarouselItem key={media.src} className="relative pl-0">
               {media.type === "video" ? (
                 <video
-                  preload="metadata"
-                  autoPlay={index === 0}
+                  preload="none"
                   muted
                   playsInline
                   ref={(element) => {

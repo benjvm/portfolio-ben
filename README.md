@@ -1,8 +1,8 @@
-# Portfolio de Benjamín · Prototipo de escritorio
+# Portfolio de Benjamín Sánchez
 
-Portfolio personal de **Benjamín Sánchez**, desarrollador junior con formación en Desarrollo de Aplicaciones Web (DAW) y Desarrollo de Aplicaciones Multiplataforma (DAM). Aquí presento mis proyectos, las tecnologías con las que trabajo y mi evolución como desarrollador.
+Este repositorio contiene el código de mi portfolio oficial, [bnjasanchez.com](https://bnjasanchez.com).
 
-Esta rama contiene el prototipo local de escritorio. La [web publicada](https://bnjasanchez.com) se mantiene aparte.
+Soy desarrollador junior con formación en Desarrollo de Aplicaciones Web (DAW) y Desarrollo de Aplicaciones Multiplataforma (DAM). En mi portfolio comparto mis proyectos, las tecnologías con las que trabajo y lo que voy aprendiendo.
 
 ## Sobre mí
 
@@ -43,11 +43,11 @@ Aplicación móvil para descubrir recetas a partir de los ingredientes disponibl
 
 - Perfil, experiencia, educación y tres filas de tecnologías con vista animada y por categorías.
 - Un personaje basado en mis bocetos que se duerme tras 4,5 segundos de inactividad.
-- Un scrapbook con cinco marcos vacíos.
+- Una galería de cinco fotos que puedes deslizar en móvil y ampliar con un toque.
 - Proyectos con imágenes, vídeos de demostración y enlaces al código.
 - CV descargable y enlaces a mis perfiles profesionales.
 - Formulario de contacto con validación y envío de correo.
-- Diseño de escritorio, temas claro y oscuro y selector de idioma.
+- Diseño adaptable, temas claro y oscuro y selector de idioma.
 
 ## Ejecutar en local
 

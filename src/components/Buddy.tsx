@@ -47,16 +47,22 @@ export function Buddy() {
     const element = anchor.current!;
     const form = document.querySelector<HTMLElement>("#contact form")!;
     const stack = document.getElementById("skills")!;
+    const floating = window.matchMedia("(min-width: 1100px)");
     const updatePosition = () => {
+      if (!floating.matches) {
+        setNearForm(false);
+        return;
+      }
       const field = form.getBoundingClientRect();
       const stackBox = stack.getBoundingClientRect();
       const height = window.innerHeight;
       const atContact = field.top < height - 90;
       const center = Math.min(height - 139, Math.max(height * 0.48, stackBox.top + 124));
-      element.style.top = center + "px";
+      element.style.setProperty("--buddy-top", center + "px");
       setNearForm(atContact);
     };
     const onScroll = () => {
+      if (!floating.matches) return;
       updatePosition();
       stayAwake();
       setLine("");
